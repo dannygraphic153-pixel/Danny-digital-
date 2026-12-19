@@ -1,61 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Danny Digital</title>
+<title>Danny Digital | Digital Services Store</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #eef7fc;
-  color: #102b46;
-}
-header {
-  background: #07172c;
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-header h1 { color: #20c5f0; }
-.wallet {
-  background: #0879b8;
-  color: white;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 20px;
-}
-.services {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  padding: 20px;
-}
-.service {
-  background: white;
-  padding: 25px 10px;
-  border-radius: 15px;
-  text-align: center;
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef7fc; color: #102b46; }
+header { background: #07172c; color: white; text-align: center; padding: 30px 15px; }
+header h1 { color: #20c5f0; margin-bottom: 8px; font-size: 30px; }
+nav { background: #0879b8; padding: 14px; text-align: center; }
+nav a { color: white; text-decoration: none; margin: 0 9px; font-size: 13px; font-weight: bold; }
+.wallet { background: #0879b8; color: white; margin: 20px; padding: 22px; border-radius: 18px; }
+section { padding: 15px 20px; }
+h2 { color: #07172c; }
+.services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.service { background: white; padding: 18px 12px; border-radius: 15px; text-align: center; box-shadow: 0 3px 10px #0000000d; margin-bottom: 10px; }
+.service h3 { font-size: 16px; }
+.flag { font-size: 35px; }
+.price { color: #0879b8; font-weight: bold; }
+.small { color: #687b8b; font-size: 12px; }
+button { background: #0879b8; color: white; border: none; border-radius: 8px; padding: 11px 15px; font-weight: bold; cursor: pointer; }
+footer { background: #07172c; color: white; text-align: center; padding: 25px; margin-top: 30px; }
+@media (max-width: 350px) { .services { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>DANIEL DIGITAL</h1>
-  <p>Your Digital Services Hub</p>
+  <h1>DANNY DIGITAL</h1>
+  <p>Your Trusted Digital Services Store</p>
+  <p>Numbers • Airtime • Data • Social Media • VPN</p>
 </header>
-<section class="wallet">
-  <h3>WALLET BALANCE</h3>
+
+<nav>
+  <a href="#numbers">Numbers</a>
+  <a href="#airtime">Airtime</a>
+  <a href="#data">Data</a>
+  <a href="#social">Social</a>
+  <a href="#vpn">VPN</a>
+</nav>
+
+<div class="wallet">
+  <h3>MY WALLET</h3>
   <h1>₦0.00</h1>
-  <button>Add Money</button>
+  <p>Wallet payment coming soon</p>
+</div>
+
+<section id="numbers">
+  <h2>🌍 International Numbers</h2>
+  <p class="small">Choose your preferred country.</p>
+  <div class="services">
+    <div class="service"><div class="flag">🇺🇸</div><h3>USA Numbers</h3><p class="price">₦2,500</p><p class="small">SMS / Calls where supported</p></div>
+    <div class="service"><div class="flag">🇬🇧</div><h3>UK Numbers</h3><p class="price">₦2,400</p><p class="small">SMS / Calls where supported</p></div>
+    <div class="service"><div class="flag">🇨🇦</div><h3>Canada Numbers</h3><p class="price">₦1,500</p><p class="small">SMS / Calls where supported</p></div>
+    <div class="service"><div class="flag">🇩🇪</div><h3>Germany Numbers</h3><p class="price">Request a quote</p><p class="small">SMS / Calls where supported</p></div>
+    <div class="service"><div class="flag">🇫🇷</div><h3>France Numbers</h3><p class="price">₦2,000</p><p class="small">SMS / Calls where supported</p></div>
+    <div class="service"><div class="flag">🇦🇺</div><h3>Australia Numbers</h3><p class="price">Request a quote</p><p class="small">SMS / Calls where supported</p></div>
+  </div>
+  <p class="small">Prices depend on the number type, country and supplier. Calling and texting availability must be confirmed. App verification is not guaranteed.</p>
 </section>
-<h2 style="padding-left:20px">Our Services</h2>
-<section class="services">
-  <div class="service">🇺🇸<h3>USA Numbers</h3></div>
-  <div class="service">📱<h3>Airtime</h3></div>
-  <div class="service">📶<h3>Data Bundles</h3></div>
-  <div class="service">📈<h3>Social Media Marketing</h3></div>
+
+<section id="data">
+  <h2>🇳🇬 Data Bundles & Airtime</h2>
+  <p>Choose your network and preferred bundle.</p>
+
+  <h3>MTN Data</h3>
+  <div class="service">500MB — ₦350 (1 day)</div>
+  <div class="service">1GB — ₦800 (7 days)</div>
+  <div class="service">3.5GB — ₦1,500 (7 days)</div>
+  <div class="service">7GB — ₦3,500 (30 days)</div>
+  <div class="service">10GB — ₦4,500 (30 days)</div>
+  <div class="service">20GB — ₦7,500 (30 days)</div>
+  <div class="service">25GB — ₦9,000 (30 days)</div>
+
+  <h3>Airtel Data</h3>
+  <div class="service">500MB — ~₦350 (1 day)</div>
+  <div class="service">1GB — ~₦800 (7 days)</div>
+  <div class="service">4GB — ~₦1,500 (7 days)</div>
+  <div class="service">3GB — ~₦2,000 (30 days)</div>
+  <div class="service">8GB — ~₦3,000 (30 days)</div>
+  <div class="service">13GB — ~₦5,000 (30 days)</div>
+
+  <h3>Glo Data</h3>
+  <div class="service">6GB — ₦2,000 (15 days)</div>
+  <div class="service">15GB — ₦3,500 (30 days)</div>
+  <div class="service">30GB — ₦5,000 (30 days)</div>
+  <div class="service">45GB — ₦7,000 (30 days)</div>
+
+  <h3>9mobile Data</h3>
+  <div class="service">Prices coming soon — check availability.</div>
+
+  <h3 id="airtime">Airtime Top-up</h3>
+  <div class="service">MTN, Airtel, Glo and 9mobile</div>
+  <div class="service">Choose ₦100, ₦200, ₦500, ₦1,000 or another amount.</div>
+  <p>Final airtime price and availability will be confirmed before payment.</p>
 </section>
+
+<section id="social">
+  <h2>📈 Social Media Boosting - 10,000 Followers</h2>
+  <div class="services">
+    <div class="service"><h3>TikTok</h3><p>10,000 Followers</p><p class="price">₦5,000</p></div>
+    <div class="service"><h3>Snapchat</h3><p>10,000 Followers</p><p class="price">₦8,000</p></div>
+    <div class="service"><h3>Instagram</h3><p>10,000 Followers</p><p class="price">₦6,000</p></div>
+    <div class="service"><h3>YouTube</h3><p>10,000 Subscribers</p><p class="price">₦5,000</p></div>
+    <div class="service"><h3>X (Twitter)</h3><p>10,000 Followers</p><p class="price">₦9,000</p></div>
+  </div>
+  <p class="small">Price and delivery time will be confirmed before payment.</p>
+</section>
+
+<section id="vpn">
+  <h2>🔐 VPN Services</h2>
+  <div class="service">
+    <h3>Windscribe VPN</h3>
+    <p>We use Windscribe for all VPN services.</p>
+    <p class="small">Free plan availability and features are controlled by Windscribe.</p>
+    <a href="https://windscribe.com/" target="_blank">View Windscribe VPN</a>
+  </div>
+  <hr>
+  <h2>🛒 Orders & Payments</h2>
+  <p>Prices and availability must be confirmed before an order is accepted.</p>
+  <p>Online ordering and automatic payments will be added after the store's payment system is connected.</p>
+</section>
+
+<footer>
+  <h3>DANNY DIGITAL</h3>
+  <p>Your Digital Services Store</p>
+  <p>Thank you for visiting!</p>
+  <p>© 2026 Danny Digital</p>
+</footer>
+
 </body>
 </html>
