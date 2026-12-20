@@ -182,5 +182,53 @@ function payWithPaystack(){
   handler.openIframe();
 }
 </script>
+<!-- FIREBASE REAL LOGIN -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAtvEvH636qpR3xtl1gYChO3V1SlgfD7O4",
+  authDomain: "danny-digital-ddccb.firebaseapp.com",
+  projectId: "danny-digital-ddccb",
+  storageBucket: "danny-digital-ddccb.firebasestorage.app",
+  messagingSenderId: "568020381405",
+  appId: "1:568020381405:web:fbbf19283afa08c3c37534",
+  measurementId: "G-6C0FNLJD3Z"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+async function signup(){
+  let email=document.getElementById('email').value.trim();
+  let pass=document.getElementById('pass').value;
+  let msg=document.getElementById('msg');
+  if(!email||!pass){msg.textContent='Fill email and password';return;}
+  try{
+    await auth.createUserWithEmailAndPassword(email,pass);
+    msg.textContent='Account created! You don login.';
+  }catch(e){ msg.textContent=e.message; }
+}
+async function login(){
+  let email=document.getElementById('email').value.trim();
+  let pass=document.getElementById('pass').value;
+  let msg=document.getElementById('msg');
+  try{
+    await auth.signInWithEmailAndPassword(email,pass);
+  }catch(e){ msg.textContent=e.message; }
+}
+function logout(){
+  auth.signOut();
+}
+auth.onAuthStateChanged((user)=>{
+  if(user){
+    localStorage.setItem('danny_logged_in','yes');
+    localStorage.setItem('danny_user',user.email);
+    if(typeof showHome==='function') showHome(user.email);
+  }else{
+    localStorage.removeItem('danny_logged_in');
+    if(typeof showLogin==='function') showLogin();
+  }
+});
+</script>
 </body>
 </html>
