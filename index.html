@@ -228,4 +228,18 @@ auth.onAuthStateChanged((user)=>{
   }
  </script>
  <script>   <-- your new code start here
+<script>
+// NUMBER 1 - Show email for top
+auth.onAuthStateChanged(user=>{
+  let old = document.getElementById('welcomeBar');
+  if(old) old.remove();
+  if(user){
+    let bar = document.createElement('div');
+    bar.id = 'welcomeBar';
+    bar.style = 'background:#111;color:#fff;padding:12px;text-align:center;font-weight:bold;';
+    bar.textContent = 'Welcome: ' + user.email;
+    document.body.prepend(bar);
+  }
+});
+</script>
 </body>
