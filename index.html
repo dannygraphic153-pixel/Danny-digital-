@@ -161,6 +161,14 @@ async function hashPass(pass){let buf=await crypto.subtle.digest('SHA-256',new T
 function showSignup(){document.getElementById('confirmBox').style.display='block';document.getElementById('signupBtn').style.display='block';document.getElementById('msg').style.color='#20c5f0';document.getElementById('msg').innerText='Now type password twice and press Confirm Create Account';}
 async function signup(){let email=document.getElementById('email').value.trim().toLowerCase();let pass=document.getElementById('password').value;let conf=document.getElementById('confirm').value;let msg=document.getElementById('msg');if(!email||!pass){msg.style.color='orange';msg.innerText='Put email and password first';return;}if(pass!==conf){msg.style.color='#ff6b6b';msg.innerText='Passwords no match!';return;}let hashed=await hashPass(pass);localStorage.setItem('danny_user',email);localStorage.setItem('danny_pass_hash',hashed);msg.style.color='#2ecc71';msg.innerText='✅ Account created! Now press Login';document.getElementById('confirmBox').style.display='none';document.getElementById('signupBtn').style.display='none';}
 async function login(){let msg=document.getElementById('msg');if(Date.now()<lockedUntil){msg.style.color='#ff6b6b';msg.innerText='🔒 Wait 30 seconds.';return;}let email=document.getElementById('email').value.trim().toLowerCase();let pass=document.getElementById('password').value;let hashed=await hashPass(pass);if(email===localStorage.getItem('danny_user')&&hashed===localStorage.getItem('danny_pass_hash')){localStorage.setItem('danny_logged_in','yes');msg.style.color='#2ecc71';msg.innerText='✅ Login successful!';setTimeout(()=>{showHome(email);},800);}else{tries++;if(tries>=3){lockedUntil=Date.now()+30000;msg.style.color='#ff6b6b';msg.innerText='🔒 3 wrong tries. Locked 30 secs.';tries=0;}else{msg.style.color='#ff6b6b';msg.innerText='Wrong email or password. Try '+tries+'/3';}}}
+  async function googleLogin(){
+  try{
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(provider);
+  }catch(e){
+    alert(e.message);
+  }
+}
 function forgot(){let email=document.getElementById('email').value.trim();if(!email){alert('Type your email first');return;}if(confirm('Reset password for '+email+'?')){localStorage.removeItem('danny_pass_hash');document.getElementById('msg').innerText='Password cleared. Create new account.';showSignup();}}
 function logout(){localStorage.removeItem('danny_logged_in');showLogin();}
 function payWithPaystack(){
