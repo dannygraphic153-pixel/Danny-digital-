@@ -227,7 +227,6 @@ auth.onAuthStateChanged((user)=>{
     if(typeof showLogin==='function') showLogin();
   }
  </script>
- <script>   <-- your new code start here
 <script>
 // NUMBER 1 - Show email for top
 auth.onAuthStateChanged(user=>{
@@ -240,6 +239,5 @@ auth.onAuthStateChanged(user=>{
     bar.textContent = 'Welcome: ' + user.email;
     document.body.prepend(bar);
   }
-});
 </script>
 </body>
