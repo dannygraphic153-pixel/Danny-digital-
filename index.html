@@ -259,4 +259,26 @@ setTimeout(()=>{
   });
 },1000);
 </script>
+<script>
+setTimeout(()=>{
+ document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.includes('Confirm') || b.textContent.includes('Login to Account')){
+      b.onclick = async ()=>{
+        let email = document.querySelector('input[type="email"]').value.trim();
+        let pass = document.querySelector('input[type="password"]').value.trim();
+        alert('Trying: '+email);
+        try{
+          if(b.textContent.includes('Confirm')){
+            await auth.createUserWithEmailAndPassword(email, pass);
+            alert('SUCCESS! Account created');
+          }else{
+            await auth.signInWithEmailAndPassword(email, pass);
+            alert('SUCCESS! Login');
+          }
+        }catch(e){ alert('ERROR: '+e.message); }
+      };
+    }
+  });
+},1000);
+</script>
 </body>
