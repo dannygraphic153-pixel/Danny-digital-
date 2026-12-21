@@ -292,4 +292,15 @@ setTimeout(()=>{
 },1000);
 </script>
 <script>window.auth=firebase.auth();</script>
+<script>
+document.querySelectorAll('div').forEach(el=>{
+  if(el.innerText && el.innerText.includes('₦') && el.innerText.length<120){
+    el.style.cursor='pointer';
+    el.onclick=()=>{
+      let name=el.innerText.split('\n').filter(Boolean)[0];
+      window.open('https://wa.me/2349127324533?text='+encodeURIComponent('Hello, I want to buy: '+el.innerText.replace(/\n/g,' - ')),'_blank');
+    }
+  }
+});
+</script>
 </body>
