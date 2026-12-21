@@ -148,7 +148,6 @@ footer{text-align:center;color:#9fb3cc;font-size:12px;padding:20px}
   <footer>© 2026 Danny Digital<br>Your Trusted Digital Services Store</footer>
   <div class="bottom"><a class="active" href="#"><span>🏠</span>Home</a><a href="#social"><span>⚡</span>Boost</a><a href="#"><span>🧾</span>Orders</a><a href="#"><span>👛</span>Wallet</a><a href="#numbers"><span>▦</span>Services</a></div>
 </div>
-
 <script>
 let tries=0, lockedUntil=0;
 let walletBalance=parseInt(localStorage.getItem('danny_wallet')||'0');
@@ -239,5 +238,25 @@ auth.onAuthStateChanged(user=>{
     bar.textContent = 'Welcome: ' + user.email;
     document.body.prepend(bar);
   }
+</script>
+<script>
+// FORCE LOGIN FIX
+setTimeout(()=>{
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.includes('Login to Account')){
+      b.onclick = async ()=>{
+        let email = document.getElementById('email').value.trim();
+        let pass = document.getElementById('pass').value.trim();
+        let msg = document.getElementById('msg');
+        try{
+          await auth.signInWithEmailAndPassword(email, pass);
+          msg.textContent='Login successful!';
+          if(window.showDashboard) showDashboard();
+          location.reload();
+        }catch(e){ msg.textContent=e.message; }
+      };
+    }
+  });
+},1000);
 </script>
 </body>
